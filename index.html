@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyFly Global — منصة حجز الطيران الذكية</title>
+</head>
+<body>
+
+    <!-- 1. الشريط العلوي العالمي (اللغات الثلاث + العملات + حساب المسافر) -->
+    <nav>
+        <div>
+            <strong>✈️ SkyFly Global</strong> — منصة مقارنة وحجز الرحلات الذكية
+        </div>
+        <div>
+            <!-- مبدّل اللغات الثلاث -->
+            <label for="language">اللغة / Language:</label>
+            <select id="language" name="language">
+                <option value="ar" selected>العربية (AR)</option>
+                <option value="fr">Français (FR)</option>
+                <option value="en">English (EN)</option>
+            </select>
+
+            <!-- مبدّل العملات -->
+            <label for="currency">العملة:</label>
+            <select id="currency" name="currency">
+                <option value="EUR" selected>اليورو (€ EUR)</option>
+                <option value="DZD">الدينار الجزائري (DZD)</option>
+                <option value="USD">الدولار الأمريكي ($ USD)</option>
+            </select>
+
+            <button type="button">👤 تسجيل الدخول / برنامجي</button>
+        </div>
+    </nav>
+
+    <hr>
+
+    <!-- 2. محرك البحث العالمي المتكامل -->
+    <header>
+        <h1>ابحث وقارن رحلات الذهاب والإياب في شاشة واحدة</h1>
+
+        <form>
+            <!-- نوع الرحلة -->
+            <div>
+                <label><input type="radio" name="tripType" value="round" checked> ذهاب وإياب (Round-trip)</label>
+                <label><input type="radio" name="tripType" value="oneway"> ذهاب فقط (One-way)</label>
+                <label><input type="radio" name="tripType" value="multi"> وجهات متعددة (Multi-city)</label>
+            </div>
+
+            <br>
+
+            <!-- المطارات وزر العكس -->
+            <div>
+                <label>من (المغادرة):</label>
+                <select name="from">
+                    <optgroup label="الجزائر (Algeria)">
+                        <option value="ALG" selected>الجزائر — هواري بومدين (ALG)</option>
+                        <option value="ORN">وهران — أحمد بن بلة (ORN)</option>
+                        <option value="CZL">قسنطينة — محمد بوضياف (CZL)</option>
+                        <option value="AAE">عنابة — رابح بيطاط (AAE)</option>
+                    </optgroup>
+                    <optgroup label="أوروبا وتركيا (Europe & Türkiye)">
+                        <option value="IST">إسطنبول (IST)</option>
+                        <option value="PAR">باريس (CDG / ORY)</option>
+                        <option value="MRS">مرسيليا (MRS)</option>
+                        <option value="LYS">ليون (LYS)</option>
+                        <option value="MAD">مدريد (MAD)</option>
+                        <option value="BCN">برشلونة (BCN)</option>
+                        <option value="ROM">روما (FCO)</option>
+                        <option value="LON">لندن (LHR)</option>
+                        <option value="FRA">فرانكفورت (FRA)</option>
+                        <option value="BRU">بروكسل (BRU)</option>
+                        <option value="GVA">جنيف (GVA)</option>
+                        <option value="MOW">موسكو (SVO)</option>
+                    </optgroup>
+                    <optgroup label="الشرق الأوسط وآسيا (Middle East & Asia)">
+                        <option value="DXB">دبي (DXB)</option>
+                        <option value="DOH">الدوحة (DOH)</option>
+                        <option value="JED">جدة (JED)</option>
+                        <option value="MED">المدينة المنورة (MED)</option>
+                        <option value="CAI">القاهرة (CAI)</option>
+                        <option value="AMM">عمّان (AMM)</option>
+                        <option value="PEK">بكين (PEK)</option>
+                    </optgroup>
+                    <optgroup label="أمريكا الشمالية (North America)">
+                        <option value="YUL">مونتريال (YUL)</option>
+                    </optgroup>
+                    <optgroup label="إفريقيا (Africa)">
+                        <option value="TUN">تونس (TUN)</option>
+                        <option value="CMN">الدار البيضاء (CMN)</option>
+                        <option value="DSS">داكار (DSS)</option>
+                        <option value="ABJ">أبيدجان (ABJ)</option>
+                        <option value="BKO">باماكو (BKO)</option>
+                        <option value="NKC">نواكشوط (NKC)</option>
+                    </optgroup>
+                </select>
+
+                <button type="button" title="عكس الوجهات">⇄ عكس الاتجاه</button>
+
+                <label>إلى (الوجهة):</label>
+                <select name="to">
+                    <optgroup label="الجزائر (Algeria)">
+                        <option value="ALG">الجزائر — هواري بومدين (ALG)</option>
+                        <option value="ORN">وهران — أحمد بن بلة (ORN)</option>
+                        <option value="CZL">قسنطينة — محمد بوضياف (CZL)</option>
+                        <option value="AAE">عنابة — رابح بيطاط (AAE)</option>
+                        <option value="TMR">تمنراست (TMR)</option>
+                        <option value="OGX">ورقلة (OGX)</option>
+                    </optgroup>
+                    <optgroup label="أوروبا وتركيا (Europe & Türkiye)">
+                        <option value="IST" selected>إسطنبول (IST)</option>
+                        <option value="PAR">باريس (CDG / ORY)</option>
+                        <option value="MRS">مرسيليا (MRS)</option>
+                        <option value="LYS">ليون (LYS)</option>
+                        <option value="MAD">مدريد (MAD)</option>
+                        <option value="BCN">برشلونة (BCN)</option>
+                        <option value="ROM">روما (FCO)</option>
+                        <option value="LON">لندن (LHR)</option>
+                        <option value="FRA">فرانكفورت (FRA)</option>
+                        <option value="BRU">بروكسل (BRU)</option>
+                        <option value="GVA">جنيف (GVA)</option>
+                        <option value="MOW">موسكو (SVO)</option>
+                    </optgroup>
+                    <optgroup label="الشرق الأوسط وآسيا (Middle East & Asia)">
+                        <option value="DXB">دبي (DXB)</option>
+                        <option value="DOH">الدوحة (DOH)</option>
+                        <option value="JED">جدة (JED)</option>
+                        <option value="MED">المدينة المنورة (MED)</option>
+                        <option value="CAI">القاهرة (CAI)</option>
+                        <option value="AMM">عمّان (AMM)</option>
+                        <option value="PEK">بكين (PEK)</option>
+                    </optgroup>
+                    <optgroup label="أمريكا الشمالية (North America)">
+                        <option value="YUL">مونتريال (YUL)</option>
+                    </optgroup>
+                    <optgroup label="إفريقيا (Africa)">
+                        <option value="TUN">تونس (TUN)</option>
+                        <option value="CMN">الدار البيضاء (CMN)</option>
+                        <option value="DSS">داكار (DSS)</option>
+                        <option value="ABJ">أبيدجان (ABJ)</option>
+                        <option value="BKO">باماكو (BKO)</option>
+                        <option value="NKC">نواكشوط (NKC)</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <br>
+
+            <!-- التواريخ والدرجة وتفصيل المسافرين -->
+            <div>
+                <label>تاريخ الذهاب:</label>
+                <input type="date" name="departDate" value="2026-05-10">
+
+                <label>تاريخ الإياب:</label>
+                <input type="date" name="returnDate" value="2026-05-18">
+
+                <label>درجة السفر:</label>
+                <select name="cabin">
+                    <option value="economy">الدرجة الاقتصادية (Economy)</option>
+                    <option value="flex">اقتصادية مرنة (Economy Flex)</option>
+                    <option value="business">درجة رجال الأعمال (Business Class)</option>
+                    <option value="first">الدرجة الأولى (First Class)</option>
+                </select>
+            </div>
+
+            <br>
+
+            <div>
+                <strong>المسافرون:</strong>
+                <label>بالغون (+12): <input type="number" value="1" min="1" max="9"></label>
+                <label>أطفال (2-11): <input type="number" value="0" min="0" max="6"></label>
+                <label>رضّع (-2): <input type="number" value="0" min="0" max="4"></label>
+                
+                <label><input type="checkbox" checked> رحلات مباشرة فقط (Direct Flights)</label>
+                <button type="submit">🔍 تحديث الأسعار</button>
+            </div>
+        </form>
+    </header>
+
+    <hr>
+
+    <!-- 3. مصفوفة الأسعار الذكية (نقطة التقاء الذهاب والإياب في نقرة واحدة) -->
+    <section>
+        <h2>مصفوفة الأسعار الإجمالية (ذهاب + إياب شامل حقيبة 23 كغ + 10 كغ)</h2>
+        <p>انقر على أي سعر في التقاطع لاختيار رحلتي الذهاب والإياب معاً فوراً:</p>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>تاريخ الذهاب \ تاريخ الإياب</th>
+                    <th>الإياب: الإثنين 15 مايو</th>
+                    <th>الإياب: الخميس 18 مايو</th>
+                    <th>الإياب: السبت 20 مايو</th>
+                    <th>الإياب: الثلاثاء 23 مايو</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th>الذهاب: الأربعاء 10 مايو</th>
+                    <td><button type="button">340 €</button></td>
+                    <td><button type="button"><strong>315 € (أفضل سعر)</strong></button></td>
+                    <td><button type="button">360 €</button></td>
+                    <td><button type="button">335 €</button></td>
+                </tr>
+                <tr>
+                    <th>الذهاب: الجمعة 12 مايو</th>
+                    <td><button type="button">355 €</button></td>
