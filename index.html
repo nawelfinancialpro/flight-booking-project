@@ -4,203 +4,284 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SkyFly Global — منصة حجز الطيران الذكية</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- 1. الشريط العلوي العالمي (اللغات الثلاث + العملات + حساب المسافر) -->
     <nav>
-        <div>
-            <strong>✈️ SkyFly Global</strong> — منصة مقارنة وحجز الرحلات الذكية
-        </div>
-        <div>
-            <!-- مبدّل اللغات الثلاث -->
-            <label for="language">اللغة / Language:</label>
-            <select id="language" name="language">
+        <div class="logo">✈️ SkyFly <span>Global</span></div>
+        <div class="nav-controls">
+            <select id="langSelect" onchange="changeLanguage()">
                 <option value="ar" selected>العربية (AR)</option>
                 <option value="fr">Français (FR)</option>
                 <option value="en">English (EN)</option>
             </select>
-
-            <!-- مبدّل العملات -->
-            <label for="currency">العملة:</label>
-            <select id="currency" name="currency">
+            <select id="currencySelect" onchange="updateAllPrices()">
                 <option value="EUR" selected>اليورو (€ EUR)</option>
                 <option value="DZD">الدينار الجزائري (DZD)</option>
-                <option value="USD">الدولار الأمريكي ($ USD)</option>
+                <option value="USD">الدولار ($ USD)</option>
             </select>
-
-            <button type="button">👤 تسجيل الدخول / برنامجي</button>
+            <button type="button" onclick="alert('مرحباً بكِ في برنامج المسافر الدائم SkyFly Loyalty!')">👤 حسابي</button>
         </div>
     </nav>
 
-    <hr>
-
-    <!-- 2. محرك البحث العالمي المتكامل -->
     <header>
-        <h1>ابحث وقارن رحلات الذهاب والإياب في شاشة واحدة</h1>
+        <h1 id="mainTitle">احجز رحلتك الذهاب والإياب في شاشة واحدة</h1>
+        <p id="subTitle">قارن الأسعار الإجمالية المباشرة واختر أفضل توليفة تواريخ بنقرة واحدة</p>
 
-        <form>
-            <!-- نوع الرحلة -->
-            <div>
-                <label><input type="radio" name="tripType" value="round" checked> ذهاب وإياب (Round-trip)</label>
-                <label><input type="radio" name="tripType" value="oneway"> ذهاب فقط (One-way)</label>
-                <label><input type="radio" name="tripType" value="multi"> وجهات متعددة (Multi-city)</label>
+        <div class="search-box">
+            <div class="trip-types">
+                <label><input type="radio" name="tripType" checked> ذهاب وإياب (Round-trip)</label>
+                <label><input type="radio" name="tripType"> ذهاب فقط (One-way)</label>
+                <label><input type="radio" name="tripType"> وجهات متعددة (Multi-city)</label>
             </div>
 
-            <br>
+            <div class="search-grid">
+                <div class="input-group">
+                    <label>مطار المغادرة (من):</label>
+                    <select id="fromAirport" onchange="updateRouteDisplay()">
+                        <optgroup label="الجزائر (Algeria)">
+                            <option value="ALG" selected>الجزائر العاصمة (ALG)</option>
+                            <option value="ORN">وهران (ORN)</option>
+                            <option value="CZL">قسنطينة (CZL)</option>
+                            <option value="AAE">عنابة (AAE)</option>
+                        </optgroup>
+                        <optgroup label="أوروبا وتركيا">
+                            <option value="IST">إسطنبول (IST)</option>
+                            <option value="PAR">باريس (CDG / ORY)</option>
+                            <option value="MRS">مرسيليا (MRS)</option>
+                            <option value="MAD">مدريد (MAD)</option>
+                            <option value="LON">لندن (LHR)</option>
+                            <option value="FRA">فرانكفورت (FRA)</option>
+                        </optgroup>
+                        <optgroup label="الشرق الأوسط وآسيا">
+                            <option value="DXB">دبي (DXB)</option>
+                            <option value="DOH">الدوحة (DOH)</option>
+                            <option value="JED">جدة (JED)</option>
+                            <option value="CAI">القاهرة (CAI)</option>
+                            <option value="PEK">بكين (PEK)</option>
+                        </optgroup>
+                        <optgroup label="أمريكا وإفريقيا">
+                            <option value="YUL">مونتريال (YUL)</option>
+                            <option value="TUN">تونس (TUN)</option>
+                            <option value="CMN">الدار البيضاء (CMN)</option>
+                            <option value="DSS">داكار (DSS)</option>
+                        </optgroup>
+                    </select>
+                </div>
 
-            <!-- المطارات وزر العكس -->
-            <div>
-                <label>من (المغادرة):</label>
-                <select name="from">
-                    <optgroup label="الجزائر (Algeria)">
-                        <option value="ALG" selected>الجزائر — هواري بومدين (ALG)</option>
-                        <option value="ORN">وهران — أحمد بن بلة (ORN)</option>
-                        <option value="CZL">قسنطينة — محمد بوضياف (CZL)</option>
-                        <option value="AAE">عنابة — رابح بيطاط (AAE)</option>
-                    </optgroup>
-                    <optgroup label="أوروبا وتركيا (Europe & Türkiye)">
-                        <option value="IST">إسطنبول (IST)</option>
-                        <option value="PAR">باريس (CDG / ORY)</option>
-                        <option value="MRS">مرسيليا (MRS)</option>
-                        <option value="LYS">ليون (LYS)</option>
-                        <option value="MAD">مدريد (MAD)</option>
-                        <option value="BCN">برشلونة (BCN)</option>
-                        <option value="ROM">روما (FCO)</option>
-                        <option value="LON">لندن (LHR)</option>
-                        <option value="FRA">فرانكفورت (FRA)</option>
-                        <option value="BRU">بروكسل (BRU)</option>
-                        <option value="GVA">جنيف (GVA)</option>
-                        <option value="MOW">موسكو (SVO)</option>
-                    </optgroup>
-                    <optgroup label="الشرق الأوسط وآسيا (Middle East & Asia)">
-                        <option value="DXB">دبي (DXB)</option>
-                        <option value="DOH">الدوحة (DOH)</option>
-                        <option value="JED">جدة (JED)</option>
-                        <option value="MED">المدينة المنورة (MED)</option>
-                        <option value="CAI">القاهرة (CAI)</option>
-                        <option value="AMM">عمّان (AMM)</option>
-                        <option value="PEK">بكين (PEK)</option>
-                    </optgroup>
-                    <optgroup label="أمريكا الشمالية (North America)">
-                        <option value="YUL">مونتريال (YUL)</option>
-                    </optgroup>
-                    <optgroup label="إفريقيا (Africa)">
-                        <option value="TUN">تونس (TUN)</option>
-                        <option value="CMN">الدار البيضاء (CMN)</option>
-                        <option value="DSS">داكار (DSS)</option>
-                        <option value="ABJ">أبيدجان (ABJ)</option>
-                        <option value="BKO">باماكو (BKO)</option>
-                        <option value="NKC">نواكشوط (NKC)</option>
-                    </optgroup>
-                </select>
+                <button type="button" class="swap-btn" onclick="swapAirports()" title="عكس الاتجاه">⇄</button>
 
-                <button type="button" title="عكس الوجهات">⇄ عكس الاتجاه</button>
+                <div class="input-group">
+                    <label>الوجهة (إلى):</label>
+                    <select id="toAirport" onchange="updateRouteDisplay()">
+                        <optgroup label="الجزائر (Algeria)">
+                            <option value="ALG">الجزائر العاصمة (ALG)</option>
+                            <option value="ORN">وهران (ORN)</option>
+                            <option value="CZL">قسنطينة (CZL)</option>
+                            <option value="TMR">تمنراست (TMR)</option>
+                        </optgroup>
+                        <optgroup label="أوروبا وتركيا">
+                            <option value="IST" selected>إسطنبول (IST)</option>
+                            <option value="PAR">باريس (CDG / ORY)</option>
+                            <option value="MRS">مرسيليا (MRS)</option>
+                            <option value="MAD">مدريد (MAD)</option>
+                            <option value="LON">لندن (LHR)</option>
+                            <option value="FRA">فرانكفورت (FRA)</option>
+                        </optgroup>
+                        <optgroup label="الشرق الأوسط وآسيا">
+                            <option value="DXB">دبي (DXB)</option>
+                            <option value="DOH">الدوحة (DOH)</option>
+                            <option value="JED">جدة (JED)</option>
+                            <option value="CAI">القاهرة (CAI)</option>
+                            <option value="PEK">بكين (PEK)</option>
+                        </optgroup>
+                        <optgroup label="أمريكا وإفريقيا">
+                            <option value="YUL">مونتريال (YUL)</option>
+                            <option value="TUN">تونس (TUN)</option>
+                            <option value="CMN">الدار البيضاء (CMN)</option>
+                            <option value="DSS">داكار (DSS)</option>
+                        </optgroup>
+                    </select>
+                </div>
 
-                <label>إلى (الوجهة):</label>
-                <select name="to">
-                    <optgroup label="الجزائر (Algeria)">
-                        <option value="ALG">الجزائر — هواري بومدين (ALG)</option>
-                        <option value="ORN">وهران — أحمد بن بلة (ORN)</option>
-                        <option value="CZL">قسنطينة — محمد بوضياف (CZL)</option>
-                        <option value="AAE">عنابة — رابح بيطاط (AAE)</option>
-                        <option value="TMR">تمنراست (TMR)</option>
-                        <option value="OGX">ورقلة (OGX)</option>
-                    </optgroup>
-                    <optgroup label="أوروبا وتركيا (Europe & Türkiye)">
-                        <option value="IST" selected>إسطنبول (IST)</option>
-                        <option value="PAR">باريس (CDG / ORY)</option>
-                        <option value="MRS">مرسيليا (MRS)</option>
-                        <option value="LYS">ليون (LYS)</option>
-                        <option value="MAD">مدريد (MAD)</option>
-                        <option value="BCN">برشلونة (BCN)</option>
-                        <option value="ROM">روما (FCO)</option>
-                        <option value="LON">لندن (LHR)</option>
-                        <option value="FRA">فرانكفورت (FRA)</option>
-                        <option value="BRU">بروكسل (BRU)</option>
-                        <option value="GVA">جنيف (GVA)</option>
-                        <option value="MOW">موسكو (SVO)</option>
-                    </optgroup>
-                    <optgroup label="الشرق الأوسط وآسيا (Middle East & Asia)">
-                        <option value="DXB">دبي (DXB)</option>
-                        <option value="DOH">الدوحة (DOH)</option>
-                        <option value="JED">جدة (JED)</option>
-                        <option value="MED">المدينة المنورة (MED)</option>
-                        <option value="CAI">القاهرة (CAI)</option>
-                        <option value="AMM">عمّان (AMM)</option>
-                        <option value="PEK">بكين (PEK)</option>
-                    </optgroup>
-                    <optgroup label="أمريكا الشمالية (North America)">
-                        <option value="YUL">مونتريال (YUL)</option>
-                    </optgroup>
-                    <optgroup label="إفريقيا (Africa)">
-                        <option value="TUN">تونس (TUN)</option>
-                        <option value="CMN">الدار البيضاء (CMN)</option>
-                        <option value="DSS">داكار (DSS)</option>
-                        <option value="ABJ">أبيدجان (ABJ)</option>
-                        <option value="BKO">باماكو (BKO)</option>
-                        <option value="NKC">نواكشوط (NKC)</option>
-                    </optgroup>
-                </select>
+                <div class="input-group">
+                    <label>درجة السفر:</label>
+                    <select id="cabinClass" onchange="updateAllPrices()">
+                        <option value="1" selected>الدرجة الاقتصادية (Economy)</option>
+                        <option value="1.3">اقتصادية مرنة (Flex)</option>
+                        <option value="2.2">رجال الأعمال (Business)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>المسافرون (بالغون):</label>
+                    <input type="number" id="adultCount" value="1" min="1" max="9" onchange="updateAllPrices()">
+                </div>
             </div>
 
-            <br>
-
-            <!-- التواريخ والدرجة وتفصيل المسافرين -->
-            <div>
-                <label>تاريخ الذهاب:</label>
-                <input type="date" name="departDate" value="2026-05-10">
-
-                <label>تاريخ الإياب:</label>
-                <input type="date" name="returnDate" value="2026-05-18">
-
-                <label>درجة السفر:</label>
-                <select name="cabin">
-                    <option value="economy">الدرجة الاقتصادية (Economy)</option>
-                    <option value="flex">اقتصادية مرنة (Economy Flex)</option>
-                    <option value="business">درجة رجال الأعمال (Business Class)</option>
-                    <option value="first">الدرجة الأولى (First Class)</option>
-                </select>
+            <div class="passengers-bar">
+                <div class="pax-inputs">
+                    <label>أطفال (2-11): <input type="number" id="childCount" value="0" min="0" max="6" onchange="updateAllPrices()"></label>
+                    <label>رضّع (-2): <input type="number" id="infantCount" value="0" min="0" max="4" onchange="updateAllPrices()"></label>
+                    <label><input type="checkbox" checked> رحلات مباشرة فقط</label>
+                </div>
+                <span class="baggage-note">✔ حقيبة 23 كغ + 10 كغ يد مشمولة في السعر</span>
             </div>
-
-            <br>
-
-            <div>
-                <strong>المسافرون:</strong>
-                <label>بالغون (+12): <input type="number" value="1" min="1" max="9"></label>
-                <label>أطفال (2-11): <input type="number" value="0" min="0" max="6"></label>
-                <label>رضّع (-2): <input type="number" value="0" min="0" max="4"></label>
-                
-                <label><input type="checkbox" checked> رحلات مباشرة فقط (Direct Flights)</label>
-                <button type="submit">🔍 تحديث الأسعار</button>
-            </div>
-        </form>
+        </div>
     </header>
 
-    <hr>
+    <div class="container">
+        <div>
+            <div class="card">
+                <h2>📅 مصفوفة الأسعار الإجمالية (ذهاب + إياب بنقرة واحدة)</h2>
+                <p class="subtitle">انقري على أي خانة في التقاطع لتحديث رحلتي الذهاب والإياب والفاتورة فوراً:</p>
+                <div class="matrix-wrapper">
+                    <table class="price-matrix">
+                        <thead>
+                            <tr>
+                                <th>الذهاب \ الإياب</th>
+                                <th>الإياب: 15 مايو</th>
+                                <th>الإياب: 18 مايو</th>
+                                <th>الإياب: 20 مايو</th>
+                                <th>الإياب: 23 مايو</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>الذهاب: 10 مايو</th>
+                                <td><button type="button" class="price-btn" data-base="340" onclick="selectCombination(this, '10 مايو', '15 مايو', 340)">340 €</button></td>
+                                <td><button type="button" class="price-btn active" data-base="315" onclick="selectCombination(this, '10 مايو', '18 مايو', 315)">315 € (الأرخص ★)</button></td>
+                                <td><button type="button" class="price-btn" data-base="360" onclick="selectCombination(this, '10 مايو', '20 مايو', 360)">360 €</button></td>
+                                <td><button type="button" class="price-btn" data-base="335" onclick="selectCombination(this, '10 مايو', '23 مايو', 335)">335 €</button></td>
+                            </tr>
+                            <tr>
+                                <th>الذهاب: 12 مايو</th>
+                                <td><button type="button" class="price-btn" data-base="355" onclick="selectCombination(this, '12 مايو', '15 مايو', 355)">355 €</button></td>
+                                <td><button type="button" class="price-btn" data-base="325" onclick="selectCombination(this, '12 مايو', '18 مايو', 325)">325 €</button></td>
+                                <td><button type="button" class="price-btn" data-base="380" onclick="selectCombination(this, '12 مايو', '20 مايو', 380)">380 €</button></td>
+                                <td><button type="button" class="price-btn" data-base="345" onclick="selectCombination(this, '12 مايو', '23 مايو', 345)">345 €</button></td>
+                            </tr>
+                            <tr>
+                                <th>الذهاب: 14 مايو</th>
+                                <td><button type="button" class="price-btn" data-base="370" onclick="selectCombination(this, '14 مايو', '15 مايو', 370)">370 €</button></td>
+                                <td><button type="button" class="price-btn" data-base="330" onclick="selectCombination(this, '14 مايو', '18 مايو', 330)">330 €</button></td>
+                                <td><button type="button" class="price-btn" data-base="365" onclick="selectCombination(this, '14 مايو', '20 مايو', 365)">365 €</button></td>
+                                <td><button type="button" class="price-btn" data-base="320" onclick="selectCombination(this, '14 مايو', '23 مايو', 320)">320 €</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
 
-    <!-- 3. مصفوفة الأسعار الذكية (نقطة التقاء الذهاب والإياب في نقرة واحدة) -->
-    <section>
-        <h2>مصفوفة الأسعار الإجمالية (ذهاب + إياب شامل حقيبة 23 كغ + 10 كغ)</h2>
-        <p>انقر على أي سعر في التقاطع لاختيار رحلتي الذهاب والإياب معاً فوراً:</p>
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>تاريخ الذهاب \ تاريخ الإياب</th>
-                    <th>الإياب: الإثنين 15 مايو</th>
-                    <th>الإياب: الخميس 18 مايو</th>
-                    <th>الإياب: السبت 20 مايو</th>
-                    <th>الإياب: الثلاثاء 23 مايو</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <th>الذهاب: الأربعاء 10 مايو</th>
-                    <td><button type="button">340 €</button></td>
-                    <td><button type="button"><strong>315 € (أفضل سعر)</strong></button></td>
-                    <td><button type="button">360 €</button></td>
-                    <td><button type="button">335 €</button></td>
-                </tr>
-                <tr>
-                    <th>الذهاب: الجمعة 12 مايو</th>
-                    <td><button type="button">355 €</button></td>
+            <div class="card">
+                <h2>✈️ تفاصيل الرحلتين المختارتين حالياً</h2>
+                <p class="subtitle" id="routeSummaryText">المسار: الجزائر العاصمة (ALG) ⇄ إسطنبول (IST)</p>
+                
+                <div class="flights-split">
+                    <div class="flight-card">
+                        <span class="airline-tag">رحلة الذهاب • <span id="outDateLabel">10 مايو 2026</span></span>
+                        <div class="route-time">10:15 ➔ 15:45</div>
+                        <p class="flight-meta"><strong>الخطوط الجوية الجزائرية (AH 3018)</strong></p>
+                        <p class="flight-meta">المدة: 3 ساعات و 30 د (مباشرة)</p>
+                        <p class="flight-meta included">✔ 23 كغ شحن + 10 كغ حقيبة يد مشمولة</p>
+                    </div>
+
+                    <div class="flight-card">
+                        <span class="airline-tag">رحلة الإياب • <span id="inDateLabel">18 مايو 2026</span></span>
+                        <div class="route-time">16:45 ➔ 18:30</div>
+                        <p class="flight-meta"><strong>الخطوط الجوية الجزائرية (AH 3019)</strong></p>
+                        <p class="flight-meta">المدة: 3 ساعات و 45 د (مباشرة)</p>
+                        <p class="flight-meta included">✔ 23 كغ شحن + 10 كغ حقيبة يد مشمولة</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🧳 تخصيص الأمتعة والخدمات الإضافية</h3>
+                <p class="subtitle">الباقة القياسية (23 كغ + 10 كغ) مشمولة مجاناً في السعر الأساسي:</p>
+
+                <div class="option-box">
+                    <label><input type="radio" name="baggage" value="0" checked onchange="updateAllPrices()"> الباقة القياسية: حقيبة شحن 23 كغ + 10 كغ يد</label>
+                    <span class="price-tag">مشمولة (0 €)</span>
+                </div>
+
+                <div class="option-box">
+                    <label><input type="radio" name="baggage" value="-35" onchange="updateAllPrices()"> باقة Eco Light: حقيبة يد 10 كغ فقط (بدون شحن)</label>
+                    <span class="price-tag discount">- 35 €</span>
+                </div>
+
+                <div class="option-box">
+                    <label><input type="radio" name="baggage" value="60" onchange="updateAllPrices()"> حقيبة شحن إضافية ثانية (2 × 23 كغ + 10 كغ)</label>
+                    <span class="price-tag">+ 60 €</span>
+                </div>
+
+                <h4 class="addons-title">خدمات اختيارية:</h4>
+
+                <div class="option-box">
+                    <label><input type="checkbox" class="extra-addon" value="15" onchange="updateAllPrices()"> اختيار مقعد مفضل بمساحة إضافية</label>
+                    <span class="price-tag">+ 15 €</span>
+                </div>
+
+                <div class="option-box">
+                    <label><input type="checkbox" class="extra-addon" value="25" onchange="updateAllPrices()"> ضمان استرجاع وتعديل التذكرة مجاناً</label>
+                    <span class="price-tag">+ 25 €</span>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="card invoice-card">
+                <h3>🧾 ملخص الفاتورة (Invoice)</h3>
+                <p class="subtitle" id="invoiceDates">الذهاب: 10 مايو | الإياب: 18 مايو</p>
+
+                <div class="promo-group">
+                    <input type="text" id="promoInput" placeholder="كود خصم (جربي: SKY20)">
+                    <button type="button" onclick="applyPromo()">تطبيق</button>
+                </div>
+                <p id="promoMsg" class="promo-msg"></p>
+
+                <div class="invoice-row">
+                    <span>السعر الأساسي (صافي)</span>
+                    <strong id="baseFareDisplay">245.00 €</strong>
+                </div>
+                <div class="invoice-row">
+                    <span>الضرائب ورسوم المطارات</span>
+                    <strong id="taxesDisplay">70.00 €</strong>
+                </div>
+                <div class="invoice-row">
+                    <span>الأمتعة والخدمات الإضافية</span>
+                    <strong id="extrasDisplay">0.00 €</strong>
+                </div>
+                <div class="invoice-row discount-row" id="discountRow">
+                    <span>خصم الكود الترويجي</span>
+                    <strong id="discountDisplay">- 0.00 €</strong>
+                </div>
+
+                <div class="invoice-total">
+                    <span>الإجمالي النهائي (TTC)</span>
+                    <span id="grandTotalDisplay">315.00 €</span>
+                </div>
+
+                <button type="button" class="btn-confirm" onclick="openTicketModal()">تأكيد الحجز وإصدار التذكرة ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="ticketModal">
+        <div class="modal-content">
+            <h2 class="modal-title">✅ تم تأكيد حجزكِ المبدئي بنجاح!</h2>
+            <p class="subtitle">تفاصيل التذكرة الإلكترونية (E-Ticket Summary)</p>
+            <div class="ticket-details">
+                <p><strong>المسار:</strong> <span id="modalRoute">الجزائر العاصمة (ALG) ⇄ إسطنبول (IST)</span></p>
+                <p><strong>التواريخ:</strong> <span id="modalDates">10 مايو — 18 مايو 2026</span></p>
+                <p><strong>المبلغ الإجمالي المدفوع:</strong> <span id="modalTotal" class="modal-price">315.00 €</span></p>
+            </div>
+            <button type="button" class="btn-confirm" onclick="closeTicketModal()">إغلاق والعودة للمنصة</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
